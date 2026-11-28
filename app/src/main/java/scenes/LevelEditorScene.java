@@ -56,9 +56,20 @@ public class LevelEditorScene extends Scene {
 
     private void loadResources() {
         AssetPool.getShader("assets/shaders/default.glsl");
+
+
         
         AssetPool.addSpritesheet("assets/images/spritesheet/decorationsAndBlocks.png", new Spritesheet(AssetPool.getTexture("assets/images/spritesheet/decorationsAndBlocks.png"), 16, 16, 81, 0));
         AssetPool.getTexture("assets/images/blendImage2.png");
+
+        for (GameObject g : gameObjects) {
+            if (g.getComponent(SpriteRenderer.class) != null) {
+                SpriteRenderer spr = g.getComponent(SpriteRenderer.class);
+                if (spr.getTexture() != null) {
+                    spr.setTexture(AssetPool.getTexture(spr.getTexture().getFilepath()));
+                }
+            }
+        }
     }
 
     float x = 200.0f;
@@ -67,8 +78,9 @@ public class LevelEditorScene extends Scene {
     public void update(double dt) {
         levelEditorStuff.update(dt);
         DebugDraw.addCircle(new Vector2f(x, y), 64, new Vector3f(0, 0, 1), 1);
-        x += 10f * dt;
-        y += 10f * dt;
+        DebugDraw.addBox2D(new Vector2f(x + 200.0f, y + 200.0f), new Vector2f(128, 128), 90,new Vector3f(1, 0, 0));
+        // x += 10f * dt;
+        // y += 10f * dt;
 
         for (GameObject go : this.gameObjects) {
             go.update(dt);
