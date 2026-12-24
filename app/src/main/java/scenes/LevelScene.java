@@ -8,4 +8,9 @@ public class LevelScene extends Scene{
     public void update(double dt) {
         
     }
+
+    @Override
+    public void render() {
+        
+    }
 }

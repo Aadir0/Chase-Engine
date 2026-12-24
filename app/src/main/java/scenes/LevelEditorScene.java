@@ -6,7 +6,6 @@ import chase.*;
 import components.*;
 import imgui.ImGui;
 import imgui.ImVec2;
-import renderer.DebugDraw;
 import util.AssetPool;
 
 public class LevelEditorScene extends Scene {
@@ -29,13 +28,6 @@ public class LevelEditorScene extends Scene {
         loadResources();
         this.camera = new Camera(new Vector2f(-250, 0));
         this.sprites = AssetPool.getSpritesheet("assets/images/spritesheet/decorationsAndBlocks.png");
-
-        if (loadedLevel) {
-            if (gameObjects.size() > 0) {
-                this.activGameObject = gameObjects.get(0);
-            }
-            return;
-        }
 
         // obj1 = new GameObject("Object 1", new Transform(new Vector2f(200, 200), new Vector2f(256, 256)), 1);
         // obj1Sprite = new SpriteRenderer();
@@ -77,15 +69,19 @@ public class LevelEditorScene extends Scene {
     @Override 
     public void update(double dt) {
         levelEditorStuff.update(dt);
-        DebugDraw.addCircle(new Vector2f(x, y), 64, new Vector3f(0, 0, 1), 1);
-        DebugDraw.addBox2D(new Vector2f(x + 200.0f, y + 200.0f), new Vector2f(128, 128), 90,new Vector3f(1, 0, 0));
-        // x += 10f * dt;
-        // y += 10f * dt;
-
+        
         for (GameObject go : this.gameObjects) {
             go.update(dt);
         }
+        
+        // DebugDraw.addCircle(new Vector2f(x, y), 64, new Vector3f(0, 0, 1), 1);
+        // DebugDraw.addBox2D(new Vector2f(x + 200.0f, y + 200.0f), new Vector2f(128, 128), 90,new Vector3f(1, 0, 0));
+        // x += 10f * dt;
+        // y += 10f * dt;
+    }
 
+    @Override
+    public void render() {
         this.renderer.render();
     }
 

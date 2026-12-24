@@ -16,7 +16,6 @@ import chase.GameObject;
 import components.Component;
 import components.ComponentDeserializer;
 import components.GameObjectDeserializer;
-import imgui.ImGui;
 
 public abstract class Scene {
     
@@ -24,7 +23,7 @@ public abstract class Scene {
     protected Camera camera;
     private boolean isRunning = false;
     protected List<GameObject> gameObjects = new ArrayList<>();
-    protected GameObject activGameObject = null;
+    
     protected boolean loadedLevel = false;
 
     public Scene() {
@@ -54,20 +53,16 @@ public abstract class Scene {
         }
     }
 
+    public GameObject getGameObject(int gameObjectId) {
+        Optional<GameObject> result = this.gameObjects.stream().filter(gameObject -> gameObject.getUid() == gameObjectId).findFirst();
+        return result.orElse(null);
+    }
+
     public abstract void update(double dt);
+    public abstract void render();
 
     public Camera camera() {
         return this.camera;
-    }
-
-    public void sceneImgui() {
-        if (activGameObject != null) {
-            ImGui.begin("Inspector");
-            activGameObject.imgui();
-            ImGui.end();
-        }
-
-        imgui();
     }
 
     public void imgui() {
