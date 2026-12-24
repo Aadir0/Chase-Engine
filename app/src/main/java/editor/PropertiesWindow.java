@@ -12,16 +12,21 @@ public class PropertiesWindow {
     private GameObject activeGameObject = null;
     private PickingTexture pickingTexture;
 
+    private float debounce = 0.3f;
+
     public PropertiesWindow(PickingTexture pickingTexture) {
         this.pickingTexture = pickingTexture;
     }
 
     public void update(double dt, Scene currentScene) {
-        if (MouseListner.mouseButtonDown(GLFW_MOUSE_BUTTON_LEFT)) {
+        debounce -= (float)dt;
+
+        if (!MouseListner.isDragging() && MouseListner.mouseButtonDown(GLFW_MOUSE_BUTTON_LEFT) && debounce < 0) {
             int x = (int)MouseListner.getScreenX();
             int y = (int)MouseListner.getScreenY();
             int gameObjectId = pickingTexture.readPixel(x, y);
             activeGameObject = currentScene.getGameObject(gameObjectId);
+            this.debounce = 0.3f;
         }
     }
 
@@ -31,5 +36,9 @@ public class PropertiesWindow {
             activeGameObject.imgui();
             ImGui.end();
         }
+    }
+
+    public GameObject getActiveGameObject() {
+        return this.activeGameObject;
     }
 }

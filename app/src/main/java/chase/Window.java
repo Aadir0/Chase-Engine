@@ -200,6 +200,7 @@ public class Window {
             
             this.imguiLayer.update(dt, currentScene);
             glfwSwapBuffers(glfwWindow);
+            MouseListner.endFrame();
             
             endTime = glfwGetTime();
             dt = endTime - beginTime;
@@ -235,5 +236,9 @@ public class Window {
 
     public static float getTargetAspectratio() {
         return (float) getWidth() / (float) getHeight();
+    }
+
+    public static ImGuiLayer getImGuiLayer() {
+        return get().imguiLayer;
     }
 }

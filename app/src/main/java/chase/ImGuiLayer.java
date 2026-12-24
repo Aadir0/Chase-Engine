@@ -141,6 +141,7 @@ public class ImGuiLayer {
         glfwSetScrollCallback(glfwWindow, (w, xOffset, yOffset) -> {
             io.setMouseWheelH(io.getMouseWheelH() + (float) xOffset);
             io.setMouseWheel(io.getMouseWheel() + (float) yOffset);
+            MouseListner.mouseScrollCallback(w, xOffset, yOffset);
 
             if (!io.getWantCaptureMouse()) {
                 MouseListner.mouseScrollCallback(w, xOffset, yOffset);
@@ -264,5 +265,9 @@ public class ImGuiLayer {
 
         // Dockspace 
         ImGui.dockSpace(ImGui.getID("Dockspace"));
+    }
+
+    public PropertiesWindow getPropertiesWindow() {
+        return this.propertiesWindow;
     }
 }

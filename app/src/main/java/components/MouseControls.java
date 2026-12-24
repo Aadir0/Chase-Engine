@@ -24,9 +24,8 @@ public class MouseControls extends Component {
         if (holdingObject != null) {
             holdingObject.transform.position.x = MouseListner.getOrthoX();
             holdingObject.transform.position.y = MouseListner.getOrthoY();
-            holdingObject.transform.position.x = (int)(holdingObject.transform.position.x / Settings.GRID_WIDTH) * Settings.GRID_WIDTH;
-            holdingObject.transform.position.y = (int)(holdingObject.transform.position.y / Settings.GRID_HEIGHT) * Settings.GRID_HEIGHT;
-
+            holdingObject.transform.position.x = (int)Math.floor(holdingObject.transform.position.x / Settings.GRID_WIDTH) * Settings.GRID_WIDTH;
+            holdingObject.transform.position.y = (int)Math.floor(holdingObject.transform.position.y / Settings.GRID_HEIGHT) * Settings.GRID_HEIGHT;
 
             if (MouseListner.mouseButtonDown(GLFW_MOUSE_BUTTON_LEFT)) {
                 place();
