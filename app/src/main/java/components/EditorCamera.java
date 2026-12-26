@@ -23,7 +23,7 @@ public class EditorCamera extends Component{
     }
     
     @Override
-    public void update(double dt) {
+    public void editorUpdate(double dt) {
         if (MouseListner.mouseButtonDown(GLFW_MOUSE_BUTTON_MIDDLE) && dragDebounce > 0) {
             this.clickOrigin = new Vector2f(MouseListner.getOrthoX(), MouseListner.getOrthoY());
             dragDebounce -= dt;

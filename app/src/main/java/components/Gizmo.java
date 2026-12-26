@@ -62,6 +62,13 @@ public class Gizmo extends Component{
 
     @Override
     public void update(double dt) {
+        if (using) {
+            this.setInactive();
+        }
+    }
+
+    @Override
+    public void editorUpdate(double dt) {
         if (!using) {
             return;
         }

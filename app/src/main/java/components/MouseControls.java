@@ -20,7 +20,7 @@ public class MouseControls extends Component {
     }
 
     @Override 
-    public void update(double dt) {
+    public void editorUpdate(double dt) {
         if (holdingObject != null) {
             holdingObject.transform.position.x = MouseListner.getOrthoX();
             holdingObject.transform.position.y = MouseListner.getOrthoY();

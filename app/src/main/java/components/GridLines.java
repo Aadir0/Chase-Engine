@@ -11,7 +11,7 @@ import util.Settings;
 public class GridLines extends Component {
 
     @Override 
-    public void update(double dt) {
+    public void editorUpdate(double dt) {
         Camera camera = Window.getScene().camera();
         Vector2f cameraPos = camera.position;
         Vector2f projectionSize = camera.getProjectionSize();

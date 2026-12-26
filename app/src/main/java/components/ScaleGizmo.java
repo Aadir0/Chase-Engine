@@ -9,7 +9,7 @@ public class ScaleGizmo extends Gizmo{
     }
 
     @Override
-    public void update(double dt) {
+    public void editorUpdate(double dt) {
         if (activeGameObject != null) {
             if (xAxisActive && !yAxisActive) {
                 activeGameObject.transform.scale.x -= MouseListner.getWorldDX();
@@ -18,6 +18,6 @@ public class ScaleGizmo extends Gizmo{
             }
         }
 
-        super.update(dt);
+        super.editorUpdate(dt);
     }
 }

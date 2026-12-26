@@ -8,57 +8,38 @@ import imgui.ImGui;
 import imgui.ImVec2;
 import util.AssetPool;
 
-public class LevelEditorScene extends Scene {
+public class LevelEditorSceneInitializer extends SceneInitializer {
 
-    private GameObject obj1;
     private Spritesheet sprites;
-    SpriteRenderer obj1Sprite;
+    private GameObject levelEditorStuff;
 
-    GameObject levelEditorStuff = this.createGameObject("LevelEditor");
-
-    public LevelEditorScene() {
+    public LevelEditorSceneInitializer() {
         
     }
 
     @Override 
-    public void init() {
-        loadResources();
+    public void init(Scene scene) {
         this.sprites = AssetPool.getSpritesheet("assets/images/spritesheet/decorationsAndBlocks.png");
         Spritesheet gizmos = AssetPool.getSpritesheet("assets/images/gizmos.png");
 
-        this.camera = new Camera(new Vector2f(-250, 0));
+        levelEditorStuff = scene.createGameObject("LevelEditor");
+        levelEditorStuff.setNoSerialize();
         levelEditorStuff.addComponent(new MouseControls());
         levelEditorStuff.addComponent(new GridLines());
-        levelEditorStuff.addComponent(new EditorCamera(this.camera));
+        levelEditorStuff.addComponent(new EditorCamera(scene.camera()));
         levelEditorStuff.addComponent(new GizmoSystem(gizmos));
-
-        levelEditorStuff.start();
-
-        // obj1 = new GameObject("Object 1", new Transform(new Vector2f(200, 200), new Vector2f(256, 256)), 1);
-        // obj1Sprite = new SpriteRenderer();
-        // obj1Sprite.setColor(new Vector4f(1, 0, 0, 1));
-        // obj1.addComponent(obj1Sprite);
-        // obj1.addComponent(new Rigidbody());
-        // this.addGameObjectToScene(obj1);
-        // this.activGameObject = obj1;
-
-        // GameObject obj2 = new GameObject("Object 2", new Transform(new Vector2f(400, 200), new Vector2f(256, 256)), 2);
-        // SpriteRenderer obj2SpriteRenderer = new SpriteRenderer();
-        // Sprite obj2Sprite = new Sprite();
-        // obj2Sprite.setTexture(AssetPool.getTexture("assets/images/blendImage2.png"));
-        // obj2SpriteRenderer.setSprite(obj2Sprite);
-        // obj2.addComponent(obj2SpriteRenderer);
-        // this.addGameObjectToScene(obj2);
+        scene.addGameObjectToScene(levelEditorStuff);
     }
 
-    private void loadResources() {
+    @Override
+    public void loadResources(Scene scene) {
         AssetPool.getShader("assets/shaders/default.glsl");
         
         AssetPool.addSpritesheet("assets/images/spritesheet/decorationsAndBlocks.png", new Spritesheet(AssetPool.getTexture("assets/images/spritesheet/decorationsAndBlocks.png"), 16, 16, 81, 0));
         AssetPool.addSpritesheet("assets/images/gizmos.png", new Spritesheet(AssetPool.getTexture("assets/images/gizmos.png"), 24, 48, 3, 0));
         AssetPool.getTexture("assets/images/blendImage2.png");
 
-        for (GameObject g : gameObjects) {
+        for (GameObject g : scene.getGameObjects()) {
             if (g.getComponent(SpriteRenderer.class) != null) {
                 SpriteRenderer spr = g.getComponent(SpriteRenderer.class);
                 if (spr.getTexture() != null) {
@@ -66,28 +47,6 @@ public class LevelEditorScene extends Scene {
                 }
             }
         }
-    }
-
-    float x = 200.0f;
-    float y = 200.0f;
-    @Override 
-    public void update(double dt) {
-        levelEditorStuff.update(dt);
-        this.camera.adjustProjection();
-        
-        for (GameObject go : this.gameObjects) {
-            go.update(dt);
-        }
-        
-        // DebugDraw.addCircle(new Vector2f(x, y), 64, new Vector3f(0, 0, 1), 1);
-        // DebugDraw.addBox2D(new Vector2f(x + 200.0f, y + 200.0f), new Vector2f(128, 128), 90,new Vector3f(1, 0, 0));
-        // x += 10f * dt;
-        // y += 10f * dt;
-    }
-
-    @Override
-    public void render() {
-        this.renderer.render();
     }
 
     @Override 
