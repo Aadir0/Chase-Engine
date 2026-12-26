@@ -67,3 +67,4 @@ $RECYCLE.BIN/
 
 # Extras
 *.txt
+!app/libs/*.jar

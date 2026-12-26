@@ -4,7 +4,11 @@ import static org.lwjgl.glfw.GLFW.*;
 
 import chase.GameObject;
 import chase.MouseListner;
+import components.NonPickable;
 import imgui.ImGui;
+import physics2d.components.Box2DCollider;
+import physics2d.components.CircleCollider;
+import physics2d.components.RigidBody2D;
 import renderer.PickingTexture;
 import scenes.Scene;
 
@@ -25,7 +29,12 @@ public class PropertiesWindow {
             int x = (int)MouseListner.getScreenX();
             int y = (int)MouseListner.getScreenY();
             int gameObjectId = pickingTexture.readPixel(x, y);
-            activeGameObject = currentScene.getGameObject(gameObjectId);
+            GameObject pickedObj = currentScene.getGameObject(gameObjectId);
+            if (pickedObj != null && pickedObj.getComponent(NonPickable.class) == null) {
+                activeGameObject = pickedObj;
+            } else if (pickedObj == null && !MouseListner.isDragging()) {
+                activeGameObject = null;
+            }
             this.debounce = 0.3f;
         }
     }
@@ -33,6 +42,29 @@ public class PropertiesWindow {
     public void imgui() {
         if (activeGameObject != null) {
             ImGui.begin("Properties");
+
+            if (ImGui.beginPopupContextWindow("ComponentAdder")) {
+                if (ImGui.menuItem("Add Rigidbody")) {
+                    if (activeGameObject.getComponent(RigidBody2D.class) == null) {
+                        activeGameObject.addComponent(new RigidBody2D());
+                    }
+                }
+
+                if (ImGui.menuItem("Add BoxCollider2D")) {
+                    if (activeGameObject.getComponent(Box2DCollider.class) == null && activeGameObject.getComponent(CircleCollider.class) == null) {
+                        activeGameObject.addComponent(new Box2DCollider());
+                    }
+                }
+
+                if (ImGui.menuItem("Add CircleCollider")) {
+                    if (activeGameObject.getComponent(CircleCollider.class) == null && activeGameObject.getComponent(Box2DCollider.class) == null) {
+                        activeGameObject.addComponent(new CircleCollider());
+                    }
+                }
+
+                ImGui.endPopup();
+            }
+
             activeGameObject.imgui();
             ImGui.end();
         }

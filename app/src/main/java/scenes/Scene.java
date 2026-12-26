@@ -13,6 +13,7 @@ import com.google.gson.GsonBuilder;
 
 import chase.Camera;
 import chase.GameObject;
+import chase.Transform;
 import components.Component;
 import components.ComponentDeserializer;
 import components.GameObjectDeserializer;
@@ -67,6 +68,13 @@ public abstract class Scene {
 
     public void imgui() {
 
+    }
+
+    public GameObject createGameObject(String name) {
+        GameObject go = new GameObject(name);
+        go.addComponent(new Transform());
+        go.transform = go.getComponent(Transform.class);
+        return  go;
     }
 
     public void saveExit() {
