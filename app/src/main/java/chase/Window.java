@@ -177,7 +177,7 @@ public class Window implements Observer {
 
             this.framebuffer.bind();
 
-            glClearColor(1, 1, 1, 1);
+            glClearColor(0.22f, 0.22f, 0.22f, 1);
             glClear(GL_COLOR_BUFFER_BIT);
 
             if (dt >= 0) {

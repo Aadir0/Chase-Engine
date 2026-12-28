@@ -25,12 +25,12 @@ public class EditorCamera extends Component{
     @Override
     public void editorUpdate(double dt) {
         if (MouseListner.mouseButtonDown(GLFW_MOUSE_BUTTON_MIDDLE) && dragDebounce > 0) {
-            this.clickOrigin = new Vector2f(MouseListner.getOrthoX(), MouseListner.getOrthoY());
+            this.clickOrigin = MouseListner.getWorldCord();
             dragDebounce -= dt;
             return;
         } else if (MouseListner.mouseButtonDown(GLFW_MOUSE_BUTTON_MIDDLE)) {
-            Vector2f mousPos = new Vector2f(MouseListner.getOrthoX(), MouseListner.getOrthoY());
-            Vector2f delta = new Vector2f(MouseListner.getOrthoX(), MouseListner.getOrthoY()).sub(this.clickOrigin);
+            Vector2f mousPos = MouseListner.getWorldCord();
+            Vector2f delta = new Vector2f(mousPos).sub(this.clickOrigin);
             levelEditorCamera.position.sub(delta.mul((float)dt).mul(dragSenstivity));
             this.clickOrigin.lerp(mousPos, (float)dt);
         }

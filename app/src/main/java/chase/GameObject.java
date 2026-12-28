@@ -2,14 +2,21 @@ package chase;
 
 import java.util.*;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
 import components.Component;
+import components.ComponentDeserializer;
+import components.GameObjectDeserializer;
+import components.SpriteRenderer;
 import imgui.ImGui;
+import util.AssetPool;
 
 public class GameObject {
     private static int ID_COUNTER = 0;
     private int uid = -1;
 
-    private String name;
+    public String name;
     private List<Component> components;
     public transient Transform transform;
     private boolean doSerialization = true;
@@ -86,6 +93,25 @@ public class GameObject {
         }
     }
 
+    public GameObject copy() {
+        Gson gson = new GsonBuilder().registerTypeAdapter(Component.class, new ComponentDeserializer()).registerTypeAdapter(GameObject.class, new GameObjectDeserializer()).create();
+
+        String objAsJson = gson.toJson(this);
+        GameObject obj = gson.fromJson(objAsJson, GameObject.class);
+
+        obj.generateUid();
+        for (Component c : obj.getAllComponents()) {
+            c.generateId();
+        }
+
+        SpriteRenderer sprite = obj.getComponent(SpriteRenderer.class);
+        if (sprite != null && sprite.getTexture() != null) {
+            sprite.setTexture(AssetPool.getTexture(sprite.getTexture().getFilepath()));
+        }
+
+        return obj;
+    }
+
     public boolean isDead() {
         return this.isDead;
     }
@@ -104,6 +130,10 @@ public class GameObject {
 
     public void setNoSerialize() {
         this.doSerialization = false;
+    }
+
+    public void generateUid() {
+        this.uid = ID_COUNTER++;
     }
 
     public boolean doSerialization() {

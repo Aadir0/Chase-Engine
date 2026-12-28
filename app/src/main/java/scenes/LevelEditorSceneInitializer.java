@@ -7,6 +7,7 @@ import components.*;
 import imgui.ImGui;
 import imgui.ImVec2;
 import util.AssetPool;
+import util.Settings;
 
 public class LevelEditorSceneInitializer extends SceneInitializer {
 
@@ -51,6 +52,9 @@ public class LevelEditorSceneInitializer extends SceneInitializer {
 
     @Override 
     public void imgui() {
+        System.out.println("X: " + MouseListner.getScreenX());
+        System.out.println("Y: " + MouseListner.getScreenY());
+
         ImGui.begin("level Editor Stuff");
         levelEditorStuff.imgui();
         ImGui.end();
@@ -74,7 +78,9 @@ public class LevelEditorSceneInitializer extends SceneInitializer {
 
             ImGui.pushID(i);
             if (ImGui.imageButton(id, spriteWidth, spriteHeight, texCoords[2].x, texCoords[0].y, texCoords[0].x, texCoords[2].y)) {
-                GameObject object = Prefabs.generateSpriteObject(sprite, 32, 32);
+                float worldWidth = sprite.getWidth() / Settings.PIXELS_PER_UNIT;
+                float worldHeight = sprite.getHeight() / Settings.PIXELS_PER_UNIT;
+                GameObject object = Prefabs.generateSpriteObject(sprite, worldWidth, worldHeight);
                 levelEditorStuff.getComponent(MouseControls.class).pickupObject(object);
             }
             ImGui.popID();

@@ -2,6 +2,8 @@ package editor;
 
 import static org.lwjgl.glfw.GLFW.*;
 
+import org.joml.Vector2f;
+
 import chase.GameObject;
 import chase.MouseListner;
 import components.NonPickable;
@@ -16,7 +18,7 @@ public class PropertiesWindow {
     private GameObject activeGameObject = null;
     private PickingTexture pickingTexture;
 
-    private float debounce = 0.3f;
+    private float debounce = 0.2f;
 
     public PropertiesWindow(PickingTexture pickingTexture) {
         this.pickingTexture = pickingTexture;
@@ -52,7 +54,9 @@ public class PropertiesWindow {
 
                 if (ImGui.menuItem("Add BoxCollider2D")) {
                     if (activeGameObject.getComponent(Box2DCollider.class) == null && activeGameObject.getComponent(CircleCollider.class) == null) {
-                        activeGameObject.addComponent(new Box2DCollider());
+                        Box2DCollider boxCollider = new Box2DCollider();
+                        boxCollider.setHalfSize(new Vector2f(activeGameObject.transform.scale));
+                        activeGameObject.addComponent(boxCollider);
                     }
                 }
 

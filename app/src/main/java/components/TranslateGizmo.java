@@ -13,9 +13,9 @@ public class TranslateGizmo extends Gizmo {
     public void editorUpdate(double dt) {
         if (activeGameObject != null) {
             if (xAxisActive && !yAxisActive) {
-                activeGameObject.transform.position.x -= MouseListner.getWorldDX();
+                activeGameObject.transform.position.x -= MouseListner.getWorldX();
             } else if (yAxisActive) {
-                activeGameObject.transform.position.y -= MouseListner.getWorldDy();
+                activeGameObject.transform.position.y -= MouseListner.getWorldY();
             }
         }
 

@@ -12,9 +12,9 @@ public class ScaleGizmo extends Gizmo{
     public void editorUpdate(double dt) {
         if (activeGameObject != null) {
             if (xAxisActive && !yAxisActive) {
-                activeGameObject.transform.scale.x -= MouseListner.getWorldDX();
+                activeGameObject.transform.scale.x -= MouseListner.getWorldX();
             } else if (yAxisActive) {
-                activeGameObject.transform.scale.y -= MouseListner.getWorldDy();
+                activeGameObject.transform.scale.y -= MouseListner.getWorldY();
             }
         }
 

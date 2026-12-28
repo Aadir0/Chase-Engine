@@ -54,7 +54,7 @@ public class Physics2D {
             if ((circleCollider = go.getComponent(CircleCollider.class)) != null) {
                 shape.setRadius(circleCollider.getRadius());
             } else if ((boxCollider = go.getComponent(Box2DCollider.class)) != null) {
-                Vector2f halfSize = new Vector2f(boxCollider.getHalfSize().mul(0.5f));
+                Vector2f halfSize = new Vector2f(boxCollider.getHalfSize()).mul(0.5f);
                 Vector2f offset = boxCollider.getOffset();
                 Vector2f origin = new Vector2f(boxCollider.getOrigin());
                 shape.setAsBox(halfSize.x, halfSize.y, new Vec2(origin.x, origin.y), 0);

@@ -14,7 +14,7 @@ import util.AssetPool;
 import util.JMath;
 
 public class DebugDraw {
-    private static int MAX_LINES = 500;
+    private static int MAX_LINES = 5000;
 
     private static List<Line2D> lines = new ArrayList<>();
     private static float[] vertexArray = new float[MAX_LINES * 6 * 2];
@@ -96,7 +96,7 @@ public class DebugDraw {
         glEnableVertexAttribArray(1);
 
         // Draw the batch
-        glDrawArrays(GL_LINES, 0, lines.size() * 6 * 2);
+        glDrawArrays(GL_LINES, 0, lines.size() * 2);
         
         // Diable Location
         glDisableVertexAttribArray(0);
